@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Clientes <span style="color: red;">Diten</span></title>
+    <style>
+        body {
+            font-family: "Times New Roman", serif;
+            margin: 20px;
+            padding: 20px;
+            background: linear-gradient(to bottom, #ff4d4d, #990000);
+            color: white;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.2);
+            background: white;
+            color: black;
+        }
+        label, input, select {
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input[type="submit"], button {
+            margin-top: 20px;
+            background-color: #007BFF;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+    <script>
+        function toggleCartaoCredito(select) {
+            document.getElementById('cartaoInfo').style.display = select.value === 'Sim' ? 'block' : 'none';
+        }
+
+        function toggleEsposo(select) {
+            document.getElementById('esposoInfo').style.display = select.value === 'Sim' ? 'block' : 'none';
+        }
+
+        function toggleDependentes(select) {
+            document.getElementById('dependentesInfo').style.display = select.value === 'Sim' ? 'block' : 'none';
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>Cadastro de Clientes <span style="color: red;">Diten</span></h2>
+        <form action="https://script.google.com/macros/s/AKfycbzMoSek68JB6mVAz8LmPYYpYzhVrTI5JTvykmAGm3x56XFc7B0I-CjfKCSosk2-26MjeQ/exec" method="POST">
+            <label>Nome: <input type="text" name="nome" required></label>
+            <label>CPF: <input type="text" name="cpf" required></label>
+            <label>Endereco: <input type="text" name="endereco" required></label>
+            <label>Telefone: <input type="text" name="telefone" required></label>
+            <label>Trabalho/Ocupacao: <input type="text" name="trabalho_ocupacao" required></label>
+            <label>Valor da Renda: <input type="number" name="valor_renda" required step="0.01"></label>
+            <label>Item Desejado: <input type="text" name="iten_desejado" required></label>
+            
+            <label>Possui cartao de credito? 
+                <select name="cartao_credito" onchange="toggleCartaoCredito(this)">
+                    <option value="Nao">Nao</option>
+                    <option value="Sim">Sim</option>
+                </select>
+            </label>
+            <div id="cartaoInfo" style="display: none;">
+                <label>Qual Bandeira/Banco: <input type="text" name="bandeira_banco"></label>
+            </div>
+            
+            <label>Casado? 
+                <select name="casado" onchange="toggleEsposo(this)">
+                    <option value="Nao">Nao</option>
+                    <option value="Sim">Sim</option>
+                </select>
+            </label>
+            <div id="esposoInfo" style="display: none;">
+                <label>Nome do Esposo(a): <input type="text" name="nome_esposo"></label>
+                <label>CPF Esposo(a): <input type="text" name="cpf_esposo"></label>
+                <label>Trabalho/Ocupacao esposo(a): <input type="text" name="trabalho_ocupacao_esposo"></label>
+                <label>Valor da renda esposo(a): <input type="number" name="valor_renda_esposo" step="0.01"></label>
+            </div>
+            
+            <label>Possui dependentes?
+                <select name="possui_dependentes" onchange="toggleDependentes(this)">
+                    <option value="Nao">Nao</option>
+                    <option value="Sim">Sim</option>
+                </select>
+            </label>
+            <div id="dependentesInfo" style="display: none;">
+                <label>Nome do Dependente: <input type="text" name="nome_dependente"></label>
+                <label>CPF do Dependente: <input type="text" name="cpf_dependente"></label>
+                <label>Idade do Dependente: <input type="number" name="idade_dependente"></label>
+            </div>
+            
+            <label>Selecione a cidade: 
+                <select name="cidade" required>
+                    <option value="Ribeira do Pombal">Ribeira do Pombal</option>
+                    <option value="Cicero Dantas">Cicero Dantas</option>
+                    <option value="Olindina">Olindina</option>
+                    <option value="Euclides da Cunha">Euclides da Cunha</option>
+                    <option value="Tucano">Tucano</option>
+                    <option value="Cipo">Cipo</option>
+                    <option value="Jeremoabo">Jeremoabo</option>
+                    <option value="Nova Soure">Nova Soure</option>
+                    <option value="Paripiranga">Paripiranga</option>
+                    <option value="Fatima">Fatima</option>
+                    <option value="Simao Dias">Simao Dias</option>
+                    <option value="Poco Verde">Poco Verde</option>
+                    <option value="Crisopolis">Crisopolis</option>
+                    <option value="Heliopolis">Heliopolis</option>
+                    <option value="Inhambupe">Inhambupe</option>
+                    <option value="Tobias Barreto">Tobias Barreto</option>
+                </select>
+            </label>
+            
+            <input type="submit" value="Cadastrar">
+        </form>
+    </div>
+</body>
+</html>
